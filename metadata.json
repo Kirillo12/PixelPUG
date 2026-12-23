@@ -1,0 +1,6 @@
+{
+  "name": "PixelPUG — Material You System Dashboard",
+  "description": "Десктопный системный дашборд PixelPUG в стиле Material You (Windows & Linux): 500 виджетов, 150 векторных форм, Dynamic Island, Notch и живые обои.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

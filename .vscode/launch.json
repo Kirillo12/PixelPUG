@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PixelPUG: Run Desktop App",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/desktop",
+      "runtimeExecutable": "${workspaceFolder}/desktop/node_modules/.bin/electron",
+      "windows": {
+        "runtimeExecutable": "${workspaceFolder}/desktop/node_modules/electron/dist/electron.exe"
+      },
+      "args": ["."],
+      "preLaunchTask": "PixelPUG: Build Web for Desktop"
+    }
+  ]
+}

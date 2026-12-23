@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PixelPUG: Install All",
+      "type": "shell",
+      "command": "npm install && npm --prefix desktop install",
+      "problemMatcher": []
+    },
+    {
+      "label": "PixelPUG: Build Web for Desktop",
+      "type": "shell",
+      "command": "npm run build:desktop",
+      "problemMatcher": []
+    },
+    {
+      "label": "PixelPUG: Run Desktop App (Monitor Mode)",
+      "type": "shell",
+      "command": "npm run build:desktop && npm --prefix desktop start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PixelPUG: Build Windows .EXE",
+      "type": "shell",
+      "command": "npm run build:desktop && npm --prefix desktop run build:exe",
+      "problemMatcher": []
+    }
+  ]
+}

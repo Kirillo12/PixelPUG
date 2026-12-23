@@ -1,0 +1,52 @@
+{
+  "name": "pixelpug-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PixelPUG native Windows monitor Dynamic Island and desktop widgets host",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "set PIXELPUG_DEV_URL=http://localhost:3000 && electron .",
+    "build:exe": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.pixelpug.desktop",
+    "productName": "PixelPUG",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "island.html",
+      {
+        "from": "../dist",
+        "to": "dist",
+        "filter": ["**/*", "!downloads/**"]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "win-shell-helper.ps1",
+        "to": "win-shell-helper.ps1"
+      },
+      {
+        "from": "../public/pwa-192x192.png",
+        "to": "pwa-192x192.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "../public/pwa-192x192.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12"
+  }
+}

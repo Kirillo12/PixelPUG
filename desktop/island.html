@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelPUG Island</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f4ece4;
+      }
+      .shell {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 6px;
+      }
+      .shell.notch {
+        padding-top: 0;
+      }
+      .pill {
+        width: 268px;
+        height: 38px;
+        border-radius: 999px;
+        background: rgba(16, 18, 22, 0.96);
+        border: 1px solid rgba(184, 216, 186, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .shell.notch .pill {
+        width: 286px;
+        height: 40px;
+        border-radius: 0 0 18px 18px;
+        border-top: none;
+      }
+      .pill:hover {
+        border-color: rgba(184, 216, 186, 0.72);
+      }
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #b8d8ba;
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.55; transform: scale(0.95); }
+        50% { opacity: 1; transform: scale(1.1); }
+      }
+      .time {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .date {
+        font-size: 11px;
+        color: rgba(216, 216, 223, 0.68);
+        font-variant-numeric: tabular-nums;
+      }
+      .cpu {
+        font-size: 11px;
+        font-weight: 700;
+        color: #b8d8ba;
+        font-variant-numeric: tabular-nums;
+      }
+      .panel {
+        margin-top: 8px;
+        width: 344px;
+        border-radius: 18px;
+        background: rgba(18, 20, 24, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 10px;
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .shell.expanded .panel {
+        display: flex;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+      }
+      button {
+        border: 0;
+        border-radius: 11px;
+        height: 32px;
+        padding: 0 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: #f4ece4;
+        background: #23262d;
+        cursor: pointer;
+        flex: 1;
+        transition: filter 0.15s ease, transform 0.12s ease;
+      }
+      button:hover {
+        filter: brightness(1.16);
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      .accent {
+        background: #b8d8ba;
+        color: #18331d;
+      }
+      .danger {
+        background: #3b2222;
+        color: #f4c5b4;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shell" class="shell">
+      <div id="pill" class="pill" title="Нажмите для управления">
+        <div class="left">
+          <span class="dot"></span>
+          <span id="time" class="time">--:--</span>
+          <span id="date" class="date">--.--</span>
+        </div>
+        <span id="cpu" class="cpu">CPU --%</span>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <button id="prev" type="button">⏮</button>
+          <button id="play" class="accent" type="button">⏯ Play/Pause</button>
+          <button id="next" type="button">⏭</button>
+          <button id="mute" type="button">🔇</button>
+        </div>
+        <div class="row">
+          <button id="widgets" type="button">Виджеты</button>
+          <button id="style" type="button">Островок / Notch</button>
+          <button id="exit" class="danger" type="button">Выход</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const api = window.pixelpugDesktop;
+      const shell = document.getElementById('shell');
+      const timeEl = document.getElementById('time');
+      const dateEl = document.getElementById('date');
+      const cpuEl = document.getElementById('cpu');
+      let expanded = false;
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        timeEl.textContent = hh + ':' + mm;
+        dateEl.textContent = dd + '.' + mo;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      document.getElementById('pill').addEventListener('click', () => {
+        expanded = !expanded;
+        shell.classList.toggle('expanded', expanded);
+        if (api) api.setIslandExpanded(expanded);
+      });
+
+      document.getElementById('prev').addEventListener('click', () => api && api.sendMediaKey('prev'));
+      document.getElementById('play').addEventListener('click', () => api && api.sendMediaKey('play'));
+      document.getElementById('next').addEventListener('click', () => api && api.sendMediaKey('next'));
+      document.getElementById('mute').addEventListener('click', () => api && api.sendMediaKey('mute'));
+      document.getElementById('widgets').addEventListener('click', () => api && api.bringWidgetsFront());
+      document.getElementById('style').addEventListener('click', () => api && api.toggleStyle());
+      document.getElementById('exit').addEventListener('click', () => api && api.quitApp());
+
+      if (api) {
+        api.onIslandState((st) => {
+          shell.classList.toggle('notch', st.style === 'notch');
+          if (typeof st.expanded === 'boolean') {
+            expanded = st.expanded;
+            shell.classList.toggle('expanded', expanded);
+          }
+          if (typeof st.cpu === 'number') {
+            cpuEl.textContent = 'CPU ' + st.cpu + '%';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "PixelPUG — Material You System Dashboard",
+  "short_name": "PixelPUG",
+  "description": "Десктопный системный дашборд PixelPUG в стиле Material You: 500 виджетов, 150 векторных форм, Dynamic Island, Notch и живые обои.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141416",
+  "theme_color": "#141416",
+  "lang": "ru",
+  "categories": ["utilities", "productivity", "personalization"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

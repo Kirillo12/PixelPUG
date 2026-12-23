@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #141416;
+  --color-canvas-alt: #161618;
+  --color-surface-dark: #1C1C20;
+  --color-graphite: #232327;
+  --color-graphite-on: #D8D8DF;
+  --color-graphite-track: #3A3A42;
+
+  --color-cream: #F4ECE4;
+  --color-cream-on: #1E1C1A;
+  --color-cream-track: #CEC3B7;
+
+  --color-sage: #B8D8BA;
+  --color-sage-on: #18331D;
+  --color-sage-track: #8FB392;
+
+  --color-lavender: #D5C8F2;
+  --color-lavender-on: #261847;
+  --color-lavender-track: #A897CC;
+
+  --color-peach: #F4C5B4;
+  --color-peach-on: #471C10;
+  --color-peach-track: #C99583;
+
+  --color-amber: #F5DFB0;
+  --color-amber-on: #3D2D04;
+  --color-amber-track: #CBB380;
+
+  --color-sky: #C5E3F6;
+  --color-sky-on: #0E3144;
+  --color-sky-track: #94B7CC;
+}
+
+@layer base {
+  html, body {
+    background-color: #141416;
+    color: #D8D8DF;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+
+  /* Custom slim dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #141416;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2C2C32;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3E3E46;
+  }
+}
+
+.bento-tile {
+  transition: filter 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-tile:hover {
+  filter: brightness(1.055);
+}
+
+.bento-tile:active {
+  transform: scale(0.975);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes island-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tab-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes garland-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes garland-sway {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(1.2px);
+  }
+}
+
+@keyframes pomodoro-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+.island-pop-in {
+  animation: island-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-fade-in {
+  animation: tab-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.garland-twinkle-a {
+  animation: garland-twinkle 2.4s ease-in-out infinite;
+}
+
+.garland-twinkle-b {
+  animation: garland-twinkle 2.4s ease-in-out 1.2s infinite;
+}
+
+.garland-sway {
+  animation: garland-sway 4.2s ease-in-out infinite;
+}
+
+.pomodoro-pulse {
+  animation: pomodoro-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes anim-bounce-in {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.92); }
+  55% { opacity: 1; transform: translateY(3px) scale(1.028); }
+  80% { transform: translateY(-1px) scale(0.992); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes anim-silk-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes anim-minimal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-spring {
+  animation: island-pop-in 320ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+.anim-smooth {
+  animation: island-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-silk {
+  animation: anim-silk-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-snappy {
+  animation: island-pop-in 145ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.anim-bounce {
+  animation: anim-bounce-in 440ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.anim-minimal {
+  animation: anim-minimal-in 180ms ease-out both;
+}
+.anim-none {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Smooth filled progress range slider — works in Chromium, Firefox, Safari */
+.pixel-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill, #F5DFB0) 0%,
+    var(--slider-fill, #F5DFB0) var(--slider-pct, 0%),
+    var(--slider-track, rgba(255, 255, 255, 0.14)) var(--slider-pct, 0%),
+    var(--slider-track, rgba(255, 255, 255, 0.14)) 100%
+  );
+  transition: filter 160ms cubic-bezier(0.22, 1, 0.36, 1), height 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pixel-slider:hover {
+  filter: brightness(1.08);
+}
+
+.pixel-slider::-webkit-slider-runnable-track {
+  height: 100%;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.pixel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--slider-thumb, var(--slider-fill, #F5DFB0));
+  border: 2px solid #141416;
+  margin-top: calc((var(--slider-h, 6px) - 14px) / 2);
+  transform: scale(1);
+  transition: transform 160ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.pixel-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.pixel-slider:active::-webkit-slider-thumb {
+  transform: scale(1.26);
+}
+
+.pixel-slider::-moz-range-track {
+  height: 100%;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.pixel-slider::-moz-range-progress {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--slider-fill, #F5DFB0);
+}
+
+.pixel-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--slider-thumb, var(--slider-fill, #F5DFB0));
+  border: 2px solid #141416;
+  transition: transform 160ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+/* Luminous album cover spin & subtle breathing glow */
+@keyframes cover-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cover-glow-breathe {
+  0%, 100% {
+    opacity: var(--glow-opacity-high, 0.85);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--glow-opacity-low, 0.45);
+    transform: scale(1.06);
+  }
+}
+
+.track-cover-spin {
+  animation: cover-spin-slow 14s linear infinite;
+}
+
+.track-cover-spin-paused {
+  animation: cover-spin-slow 14s linear infinite;
+  animation-play-state: paused;
+}
+
+.track-glow-aura {
+  animation: cover-glow-breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes eq-dot-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.eq-dot-live {
+  animation: eq-dot-bounce 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-cover-spin,
+  .track-glow-aura,
+  .eq-dot-live,
+  .garland-twinkle-a,
+  .garland-twinkle-b,
+  .garland-sway,
+  .pomodoro-pulse {
+    animation: none !important;
+  }
+}
